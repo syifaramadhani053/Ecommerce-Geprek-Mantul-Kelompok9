@@ -57,10 +57,10 @@ include __DIR__ . '/../../includes/header.php';
       <div class="product-thumb">
         <img src="<?= BASE_URL ?>/uploads/produk/<?= clean($p['gambar']) ?>" alt="<?= clean($p['nama_produk']) ?>">
       </div>
-      </div>
+<div class="product-info">
       <div class="product-info">
         <div class="product-cat"><?= clean($p['nama_kategori']) ?></div>
-        <h3><?= clean($p['nama_produk']) ?></h3>
+          <h3><?= clean($p['nama_produk']) ?></h3>
         <div class="product-price"><?= rupiah($p['harga_jual']) ?></div>
         <div class="stok-info <?= $p['stok'] <= 0 ? 'stok-habis' : '' ?>">
           <?= $p['stok'] > 0 ? 'Stok: ' . $p['stok'] : 'Stok Habis' ?>
