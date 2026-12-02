@@ -9,9 +9,11 @@
 // agar request server-ke-server tidak membuat file session sia-sia.
 if (!defined('NO_SESSION') && session_status() === PHP_SESSION_NONE) session_start();
 
-// Otomatis memakai '/geprek-mantul-erp' di XAMPP dan '' (root) di Wasmer
-$isLocal = isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'localhost') !== false;
-define('BASE_URL', $isLocal ? '/geprek-mantul-erp' : '');
+// Otomatis deteksi nama folder proyek di localhost dan '' (root) di Wasmer
+$rootDir = str_replace('\\', '/', realpath(__DIR__ . '/..'));
+$docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+$baseUrl = ($docRoot && strpos($rootDir, $docRoot) === 0) ? substr($rootDir, strlen($docRoot)) : '';
+define('BASE_URL', rtrim($baseUrl, '/'));
 
 define('SITE_NAME', 'Geprek Mantul');
 define('WHATSAPP_ADMIN', '6281234567890');
