@@ -23,9 +23,9 @@ include __DIR__ . '/../../includes/header.php';
 ?>
 
 <div class="detail-wrap">
-  <div class="detail-img">
-    src="<?= BASE_URL ?>/uploads/produk/<?= clean($p['gambar']) ?>"
-  </div>
+ <div class="detail-img">
+   <img src="<?= BASE_URL ?>/uploads/produk/<?= clean(!empty($produk['gambar']) ? $produk['gambar'] : 'default_produk.jpg') ?>" alt="<?= clean($produk['nama_produk'] ?? '') ?>">
+</div>
   <div class="detail-info">
     <div class="product-cat"><?= clean($produk['nama_kategori']) ?></div>
     <h1><?= clean($produk['nama_produk']) ?></h1>
