@@ -55,12 +55,12 @@ include __DIR__ . '/../../includes/header.php';
   <?php foreach ($produkList as $p): ?>
     <a href="<?= BASE_URL ?>/modules/katalog/detail.php?id=<?= $p['id'] ?>" class="product-card">
       <div class="product-thumb">
-        <img src="<?= BASE_URL ?>/uploads/produk/<?= clean($p['gambar']) ?>" alt="<?= clean($p['nama_produk']) ?>">
+        <img src="<?= BASE_URL ?>/uploads/produk/<?= clean($p['gambar'] ?? 'default_produk.jpg') ?>" alt="<?= clean($p['nama_produk']) ?>">
       </div>
-<div class="product-info">
+      
       <div class="product-info">
         <div class="product-cat"><?= clean($p['nama_kategori']) ?></div>
-          <h3><?= clean($p['nama_produk']) ?></h3>
+        <h3><?= clean($p['nama_produk']) ?></h3>
         <div class="product-price"><?= rupiah($p['harga_jual']) ?></div>
         <div class="stok-info <?= $p['stok'] <= 0 ? 'stok-habis' : '' ?>">
           <?= $p['stok'] > 0 ? 'Stok: ' . $p['stok'] : 'Stok Habis' ?>
